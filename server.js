@@ -1,6 +1,7 @@
 'use strict';
 
 const Hapi = require('@hapi/hapi');
+const pool = require('./db');
 
 const init = async () => {
     const server = Hapi.server({
@@ -16,6 +17,16 @@ const init = async () => {
                 message: 'Välkommen till Jojos och Doddos vinkällare!'
             };
         }
+    });
+
+    // Testa databasanslutningen
+    pool.query('SELECT 1')
+    .then(() => {
+        console.log('Connected to PostgreSQL');
+    })
+    .catch((error) => {
+        console.error('Error connecting to PostgreSQL:', error.message);
+        process.exit(1);
     });
 
     await server.start();
