@@ -18,12 +18,13 @@ module.exports = (server) => {
         }
     });
 
+    // route för att lägga till vin
     server.route({
         method: 'POST',
         path: '/wines',
         handler: async (request, h) => {
             try {
-                const { name, rating, quantity = 0, storage, url } = request.payload;
+                const { name, rating, quantity = 0, storage, url, favorite = false } = request.payload;
 
                 // Kontrollera att obligatoriska uppgifter finns
                 if (!name || !storage) {
@@ -42,10 +43,10 @@ module.exports = (server) => {
 
                 // Lägg till vinet i databasen
                 const result = await pool.query(
-                    `INSERT INTO wines (name, rating, quantity, storage, url)
-                VALUES ($1, $2, $3, $4, $5)
-                RETURNING *`,
-                    [name.trim(), rating ?? null, quantity, storage, url ?? null]
+                    `INSERT INTO wines (name, rating, quantity, storage, url, favorite)
+                    VALUES ($1, $2, $3, $4, $5, $6)
+                    RETURNING *`,
+                    [name.trim(), rating ?? null, quantity, storage, url ?? null, favorite]
                 );
 
                 return h.response(result.rows[0]).code(201);

@@ -18,6 +18,7 @@ CREATE TABLE wines (
     quantity INTEGER NOT NULL DEFAULT 0 CHECK (quantity >= 0),
     storage TEXT NOT NULL CHECK (storage IN ('Lagra', 'Drick', 'Spelar ingen roll')),
     url TEXT,
+    favorite BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ```
