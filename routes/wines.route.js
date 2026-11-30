@@ -57,4 +57,23 @@ module.exports = (server) => {
         }
     });
 
+    // Hämta ett vin
+    server.route({
+        method: 'GET',
+        path: '/wines/{id}',
+        handler: async (request, h) => {
+            try {
+                const result = await pool.query('SELECT * FROM wines WHERE id = $1', [request.params.id]);
+                
+                if (result.rows.length === 0) { 
+                    return h.response({ message: 'Vinet hittades inte'}).code(404);
+                }
+
+                return result.rows[0];
+
+            } catch (error) {
+                return h.response('Något gick fel: ' + error.message).code(500);
+            }
+        }
+    });
 };

@@ -8,9 +8,13 @@ Webbtjänsten är byggd med backend-ramverket Hapi.js och använder PostgreSQL s
 ## Skapa databas
 Projektet använder PostgreSQL som databasserver.
 
+**Basrelationer:**
+
+**Wines** (Id (PK), Name, Rating, Quantity, Storage, Url, Favorite, CreatedAt)
+
 Skapa en databas med namnet winecellar och en användare med namnet wineapp. Skapa därefter tabellen wines med följande SQL:
 
-```bash
+```sql
 CREATE TABLE wines (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
@@ -25,7 +29,6 @@ CREATE TABLE wines (
 
 Konfigurera databasanslutningen genom att skapa en .env-fil i projektets rotkatalog. Se .env.sample för aktuella miljövariabler.
 
-
 ## Installation
 Klona projektet och installera beroenden:
 
@@ -37,4 +40,43 @@ Starta utvecklingsservern:
 
 ```bash
 npm run dev
+```
+
+## API Endpoints
+Så här når du API:ets endpoints:
+
+### Wines
+| Metod | Ändpunkt            | Beskrivning                                        |
+|-------|-------------------- |----------------------------------------------------|
+| GET   | /wines              | Hämtar alla viner                                  |
+| GET   | /wines/{id}         | Hämtar ett vin via ID                              |
+| POST  | /wines              | Lägger till ett nytt vin                           |
+
+
+Exempel på JSON vid GET:
+
+```json
+{
+    "id": 1,
+    "name": "Batasiolo Barolo Riserva 2016",
+    "rating": 7,
+    "quantity": 5,
+    "storage": "Lagra",
+    "url": "https://www.systembolaget.se/produkt/vin/batasiolo-9462101/",
+    "created_at": "2026-11-30T12:42:24.208Z",
+    "favorite": false
+  },
+```
+
+Exempel på JSON vid POST:
+
+```json
+{
+  "name": "Barolo Riserva 2016",
+  "rating": 8,
+  "quantity": 3,
+  "storage": "Lagra",
+  "url": "https://vin.com",
+  "favorite": true
+}
 ```
