@@ -29,6 +29,9 @@ const init = async () => {
         process.exit(1);
     });
 
+    // inkludera routes
+    require('./routes/wines.route')(server);
+
     await server.start();
     console.log('Server running on %s', server.info.uri);
 };
