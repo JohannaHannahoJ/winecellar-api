@@ -52,6 +52,7 @@ Så här når du API:ets endpoints:
 | GET   | /wines/{id}         | Hämtar ett vin via ID                              |
 | POST  | /wines              | Lägger till ett nytt vin                           |
 | PUT   | /wines/{id}         | Uppdaterar ett befintligt vin                      |
+| DELETE| /wines/{id}         | Raderar ett vin                                    |
 
 Exempel på JSON vid GET:
 
@@ -65,7 +66,7 @@ Exempel på JSON vid GET:
     "url": "https://www.systembolaget.se/produkt/vin/batasiolo-9462101/",
     "created_at": "2026-11-30T12:42:24.208Z",
     "favorite": false
-  },
+  }
 ```
 
 Exempel på JSON vid POST:

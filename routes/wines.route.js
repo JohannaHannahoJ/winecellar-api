@@ -137,4 +137,30 @@ module.exports = (server) => {
             }
         }
     });
+
+    // Ta bort ett vin
+    server.route({
+        method: 'DELETE',
+        path: '/wines/{id}',
+        handler: async (request, h) => {
+            try {
+                const result = await pool.query(
+                    'DELETE FROM wines WHERE id = $1 RETURNING *',
+                    [request.params.id]
+                );
+
+                if (result.rows.length === 0) {
+                    return h.response({ message: 'Vinet hittades inte' }).code(404);
+                }
+
+                return {
+                    message: 'Vinet har tagits bort från listan.',
+                    deletedWine: result.rows[0]
+                };
+
+            } catch (error) {
+                return h.response('Något gick fel: ' + error.message).code(500);
+            }
+        }
+    });
 };
