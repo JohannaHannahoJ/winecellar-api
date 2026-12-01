@@ -5,6 +5,8 @@ Syftet med laborationen är att skapa en REST-baserad webbtjänst med CRUD-funkt
 
 Webbtjänsten är byggd med backend-ramverket Hapi.js och använder PostgreSQL som databasserver.
 
+API:et är publicerat på Render och kan nås via följande adress: https://winecellar-api-h6r9.onrender.com/wines
+
 ## Skapa databas
 Projektet använder PostgreSQL som databasserver.
 
