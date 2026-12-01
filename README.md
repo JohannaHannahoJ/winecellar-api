@@ -51,7 +51,7 @@ Så här når du API:ets endpoints:
 | GET   | /wines              | Hämtar alla viner                                  |
 | GET   | /wines/{id}         | Hämtar ett vin via ID                              |
 | POST  | /wines              | Lägger till ett nytt vin                           |
-
+| PUT   | /wines/{id}         | Uppdaterar ett befintligt vin                      |
 
 Exempel på JSON vid GET:
 
@@ -72,11 +72,11 @@ Exempel på JSON vid POST:
 
 ```json
 {
-  "name": "Barolo Riserva 2016",
-  "rating": 8,
-  "quantity": 3,
-  "storage": "Lagra",
-  "url": "https://vin.com",
-  "favorite": true
+  "name": "Dolcetto d'Alba Coste & Fossati Organic",
+  "rating": 6,
+  "quantity": 0,
+  "storage": "Drick",
+  "url": "https://www.systembolaget.se/produkt/vin/dolcetto-d-alba-coste-fossati-organic-9308601/",
+  "favorite": false
 }
 ```
