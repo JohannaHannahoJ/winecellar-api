@@ -66,7 +66,7 @@ Exempel på JSON vid GET:
     "url": "https://www.systembolaget.se/produkt/vin/batasiolo-9462101/",
     "created_at": "2026-11-30T12:42:24.208Z",
     "favorite": false
-  }
+}
 ```
 
 Exempel på JSON vid POST:
